@@ -1,0 +1,160 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f9;
+}
+
+h1 {
+    text-align: center;
+    color: #09f0ba;
+    margin-bottom: 30px;
+}
+
+/* Base style for tab content */
+.tab-content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 0 8px 8px 8px; /* Rounded corners only on bottom/right */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: none; /* Hides content by default */
+}
+
+/* Style for the active/visible tab content */
+.tab-content.active {
+    display: block; 
+}
+
+/* Styles for the tab buttons */
+.tabs-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    border-bottom: 2px solid #ccc;
+}
+
+.tab-button {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: bold;
+    margin-right: 2px;
+}
+
+.tab-button:hover:not(.active) {
+    background-color: #dee2e6;
+}
+
+.tab-button.active {
+    background-color: white;
+    color: #007bff;
+    border: 2px solid #ccc;
+    border-bottom: 2px solid white; /* Creates the illusion of merging with the content box */
+    z-index: 1; /* Ensures the button sits above the bottom border */
+    position: relative;
+}
+
+/* Form and Input styles */
+input[type="text"], input[type="number"], input[type="file"], #searchBar {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+}
+
+/* Styles for radio button groups */
+.book-type-selection {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+button[type="submit"], .digital-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover, .digital-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Styles for the book list */
+#bookList {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 20px;
+}
+
+.book-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    position: relative; /* To position the ID badge */
+}
+
+.book-card hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+/* Badge for book type */
+.type-badge {
+    padding: 2px 6px;
+    background-color: #e6f7ff;
+    color: #0056b3;
+    border-radius: 3px;
+    display: inline-block;
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* NEW: Book ID Badge */
+.book-id-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #888;
+}
+
+/* NEW: Status indicators for physical books */
+.status-in {
+    font-weight: bold;
+    color: green;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.status-out {
+    font-weight: bold;
+    color: #e30000;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+/* NEW: Message display for issue tab */
+.message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Pathways Digital Library</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <h1>Future Pathways Digital Library</h1>
+    
+    <!-- NEW: Role Selection/Login Area -->
+    <div id="loginArea" class="form-section">
+        <h2>Choose Your Role and Enter Password</h2>
+        
+        <form id="loginForm">
+            <!-- Role Selection via Radio Buttons (NEW) -->
+            <fieldset class="role-selection" style="margin-bottom: 20px;">
+                <legend style="font-weight: 600;">Select Access Level:</legend>
+                <input type="radio" id="role-librarian" name="userRole" value="Librarian" required>
+                <label for="role-librarian" style="margin-right: 20px;">Librarian (Full Access)</label>
+                
+                <input type="radio" id="role-student" name="userRole" value="Student" required>
+                <label for="role-student">Student (Search Only)</label>
+            </fieldset>
+            
+            <!-- Password Input Field -->
+            <label for="passwordInput">Password:</label>
+            <input type="password" id="passwordInput" placeholder="Enter Password" required style="margin-bottom: 20px;"><br>
+            
+            <!-- Single Login Button (NEW) -->
+            <button type="submit" class="primary-btn">Login</button>
+        </form>
+        
+        <p class="message" id="loginMessage"></p>
+    </div>
+
+    <!-- Main Application Container - Initially Hidden by JS -->
+    <div id="mainApp" style="display: none;">
+        
+        <!-- Logout Button -->
+        <button id="logoutBtn" class="tertiary-btn" style="float: right; margin-top: -50px;">Logout</button>
+        
+        <!-- Tab Buttons Section -->
+        <div class="tabs-container">
+            <button class="tab-button active" data-tab="search">Search a book</button>
+            <!-- These tabs will be conditionally hidden by JS based on role -->
+            <button class="tab-button" data-tab="add">Add a New Book</button>
+            <button class="tab-button" data-tab="issue">Manage Loans</button>
+        </div>
+
+        <!-- 1. Search & View Inventory Tab Content (Loan details displayed here) -->
+        <div id="search" class="tab-content active">
+            <h2>Search a Book</h2>
+            <input type="text" id="searchBar" placeholder="Search by title, author, or book ID...">
+            <div id="bookList">
+                <!-- Book cards will be added here by JavaScript, including borrower details -->
+            </div>
+        </div>
+
+        <!-- 2. Add Book Tab Content -->
+        <div id="add" class="tab-content">
+            <h2>Add a New Book</h2>
+            <form id="bookForm">
+                <!-- Basic Metadata -->
+                <label for="title">Title:</label>
+                <input type="text" id="title" required><br><br>
+
+                <label for="author">Author:</label>
+                <input type="text" id="author" required><br><br>
+
+                <!-- Book Type Selection -->
+                <fieldset class="book-type-selection">
+                    <legend>Book Type:</legend>
+                    <input type="radio" id="type-physical" name="bookType" value="physical" checked>
+                    <label for="type-physical">Physical Copy</label>
+                    
+                    <input type="radio" id="type-digital" name="bookType" value="digital">
+                    <label for="type-digital">Digital Copy</label>
+                    
+                    <input type="radio" id="type-both" name="bookType" value="both">
+                    <label for="type-both">Both Physical & Digital</label>
+                </fieldset>
+                <br>
+                
+                <!-- Dynamic Physical Fields Container -->
+                <div id="physicalFields">
+                    <label for="copies">Total Copies (Physical):</label>
+                    <input type="number" id="copies" min="0" value="1" required><br><br>
+                    
+                    <label for="rackLocation">Rack Location:</label>
+                    <input type="text" id="rackLocation" placeholder="e.g., Aisle 3" required><br><br>
+                    
+                    <label for="shelfLocation">Shelf Location:</label>
+                    <input type="text" id="shelfLocation" placeholder="e.g., F-2" required><br><br>
+                </div>
+
+                <!-- Dynamic Digital Fields Container -->
+                <div id="digitalFields" style="display: none;">
+                    <label for="digitalFile">Digital File (ePub/PDF):</label>
+                    <input type="file" id="digitalFile"><br><br>
+                </div>
+
+                <button type="submit">Add Book to Library</button>
+            </form>
+        </div>
+
+        <!-- 3. Manage Loans Tab Content (Combined Issue and Return) -->
+        <div id="issue" class="tab-content">
+            <div class="form-section">
+                <h2>Issue a Book</h2>
+                <form id="issueForm">
+                    <label for="issue_bookId">Book ID to Issue:</label>
+                    <input type="number" id="issue_bookId" placeholder="Enter Book ID" required><br><br>
+
+                    <label for="studentName">Student Name:</label>
+                    <input type="text" id="studentName" placeholder="e.g., Jane Doe" required><br><br>
+
+                    <label for="rollNumber">Student SCS Number:</label>
+                    <input type="text" id="rollNumber" placeholder="e.g., S12345" required><br><br>
+                    
+                    <label for="grade">Grade:</label>
+                    <input type="text" id="grade" placeholder="e.g., 10" required><br><br>
+
+                    <label for="division">Division:</label>
+                    <input type="text" id="division" placeholder="e.g., C" required><br><br>
+
+                    <button type="submit">Log Book Borrowed</button>
+                </form>
+                <p id="issueMessage" class="message"></p>
+            </div>
+            
+            <hr style="margin: 40px 0;">
+
+            <div class="form-section">
+                <h2>Process a Book Return</h2>
+                <p>Use the **Loan ID**, which can be found next to the borrower's name on the **Search a Book** tab.</p>
+                
+                <div id="returnVerificationArea">
+                    <label for="return_loanId">Loan ID:</label>
+                    <input type="number" id="return_loanId" placeholder="Enter Loan ID" required>
+                    <button type="button" id="verifyLoanBtn" class="secondary-btn">Verify Loan</button>
+                    <p id="returnMessage" class="message"></p>
+                </div>
+                
+                <div id="loanDetailsDisplay" class="verification-details-card" style="display: none;">
+                    <h4>Verified Loan Details</h4>
+                    <p><strong>Book:</strong> <span id="verifiedBookTitle"></span> by <span id="verifiedAuthor"></span> (Book ID: <span id="verifiedBookId"></span>)</p>
+                    <p><strong>Borrowed By:</strong> <span id="verifiedStudentName"></span></p>
+                    <p><strong>Class:</strong> Grade <span id="verifiedGrade"></span> / Division <span id="verifiedDivision"></span></p>
+                    <p><strong>Issue Date:</strong> <span id="verifiedIssueDate"></span></p>
+                </div>
+
+                <form id="returnForm" style="display: none;">
+                    <input type="hidden" id="verified_loanId_hidden">
+                    <button type="submit">Mark as Returned (Confirm)</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
